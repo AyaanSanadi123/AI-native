@@ -1,0 +1,15 @@
+FROM python:3.9-alpine
+
+# Checkpoint 1: Install C++ Tools (Fast & Light)
+# If this succeeds, Docker caches it forever.
+RUN apk add --no-cache g++ make
+
+# Checkpoint 2: Install Java (Slow & Heavy)
+# If this fails, you only retry this part, not the C++ part.
+RUN apk add --no-cache openjdk17
+
+# Checkpoint 3: Security & Config
+RUN adduser -D sandbox_user
+WORKDIR /app
+USER sandbox_user
+CMD ["sh"]
